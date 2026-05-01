@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المخبر الافتراضي الشامل للبكالوريا | منصة نوفل</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
+
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], processEscapes: true },
+            chtml: { scale: 1.15 } 
+        };
+    </script>
+
+    <style>
+        :root {
+            --primary: #0f172a; 
+            --secondary: #0284c7; 
+            --accent: #f59e0b; 
+            --chem: #059669; 
+            --elec: #d97706; 
+            --mech: #7c3aed; 
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+        }
+
+        * { box-sizing: border-box; font-family: 'Tajawal', sans-serif; margin: 0; padding: 0; }
+        body { background-color: var(--bg); color: var(--text); line-height: 1.8; padding-bottom: 50px; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+
+        header {
+            text-align: center;
+            background: linear-gradient(135deg, #0f172a, #0f766e);
+            color: white;
+            padding: 50px 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(15, 118, 110, 0.2);
+            margin-bottom: 40px;
+            border-bottom: 6px solid var(--accent);
+            position: relative;
+        }
+
+        .badge {
+            position: absolute; top: 20px; right: 20px;
+            background: var(--accent); color: #000;
+            padding: 6px 15px; border-radius: 20px;
+            font-size: 14px; font-weight: 900;
+        }
+
+        header h1 { font-size: 36px; margin-bottom: 15px; font-weight: 800; }
+        header p { font-size: 18px; color: #ccfbf1; font-weight: 500; }
+
+        /* أزرار التبويبات */
+        .tabs { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-bottom: 35px; }
+        .tab-btn {
+            background: var(--card-bg); color: var(--primary); border: 2px solid #cbd5e1;
+            padding: 12px 25px; font-size: 18px; font-weight: bold; border-radius: 10px;
+            cursor: pointer; transition: 0.3s; box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .tab-btn:hover { background: #f1f5f9; transform: translateY(-2px); }
+        .tab-btn.active-chem { background: var(--chem); color: white; border-color: var(--chem); }
+        .tab-btn.active-elec { background: var(--elec); color: white; border-color: var(--elec); }
+        .tab-btn.active-mech { background: var(--mech); color: white; border-color: var(--mech); }
+
+        /* المحتوى */
+        .content-section { display: none; animation: fadeIn 0.4s ease; }
+        .content-section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        .experiment-card {
+            background: var(--card-bg); border-radius: 15px; padding: 35px;
+            margin-bottom: 30px; box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .border-chem { border-right: 6px solid var(--chem); }
+        .border-elec { border-right: 6px solid var(--elec); }
+        .border-mech { border-right: 6px solid var(--mech); }
+
+        .ex-header { display: flex; align-items: center; gap: 15px; border-bottom: 2px dashed #cbd5e1; padding-bottom: 15px; margin-bottom: 25px; }
+        .ex-icon { font-size: 32px; }
+        .ex-title { font-size: 24px; font-weight: 800; color: var(--primary); }
+
+        /* أقسام التجربة */
+        .ex-part { margin-bottom: 25px; }
+        .part-title { font-size: 20px; font-weight: bold; margin-bottom: 15px; display: inline-block; padding: 6px 18px; border-radius: 8px; }
+        
+        .bg-chem { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+        .bg-elec { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+        .bg-mech { background: #f5f3ff; color: #5b21b6; border: 1px solid #ddd6fe; }
+
+        .tools-list { display: flex; flex-wrap: wrap; gap: 12px; list-style: none; margin-bottom: 15px; }
+        .tools-list li { background: #f8fafc; border: 1px solid #cbd5e1; padding: 8px 18px; border-radius: 25px; font-weight: bold; font-size: 16px; color: var(--primary); }
+
+        .protocol-steps { margin-right: 25px; line-height: 2; font-size: 18px; font-weight: 500; }
+        .protocol-steps li { margin-bottom: 12px; }
+        .protocol-steps strong { color: var(--primary); }
+
+        .note-box {
+            background: #fff8f1; border-right: 5px solid var(--accent);
+            padding: 20px; border-radius: 8px; margin-top: 20px; font-size: 17px; line-height: 1.8;
+            border: 1px solid #fed7aa;
+        }
+        .note-box strong { color: #b45309; font-size: 18px; }
+
+        .print-btn {
+            display: block; width: 220px; margin: 0 auto 40px; padding: 12px;
+            background: var(--primary); color: white; text-align: center;
+            border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 18px; border: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: 0.3s;
+        }
+        .print-btn:hover { background: #334155; transform: translateY(-2px); }
+
+        footer { text-align: center; padding: 25px; color: #64748b; font-weight: bold; border-top: 2px dashed #cbd5e1; margin-top: 40px; font-size: 17px; }
+
+        @media print {
+            .tabs, .print-btn, .badge { display: none; }
+            body { background: white; }
+            .experiment-card { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="badge">الإصدار الشامل VIP 🔬</div>
+            <h1>المخبر الافتراضي: بروتوكولات الفيزياء والكيمياء</h1>
+            <p>دليلك الشامل لضمان العلامة الكاملة في الجزء التجريبي لشهادة البكالوريا | منصة نوفل</p>
+        </header>
+
+        <button class="print-btn" onclick="window.print()">طباعة الدليل 🖨️</button>
+
+        <div class="tabs">
+            <button class="tab-btn active-chem" onclick="switchTab('chemistry', this, 'active-chem')">تجارب الكيمياء (الوحدة 1) 🧪</button>
+            <button class="tab-btn" onclick="switchTab('electricity', this, 'active-elec')">تجارب الكهرباء (الوحدة 3) ⚡</button>
+            <button class="tab-btn" onclick="switchTab('mechanics', this, 'active-mech')">تجارب الميكانيك (الوحدة 2) ⚙️</button>
+        </div>
+
+        <div id="chemistry" class="content-section active">
+
+            <div class="experiment-card border-chem">
+                <div class="ex-header">
+                    <span class="ex-icon">🧪</span>
+                    <span class="ex-title">البروتوكول 01: المتابعة الزمنية عن طريق المعايرة اللونية</span>
+                </div>
+                <div class="ex-part">
+                    <div class="part-title bg-chem">الهدف من التجربة</div>
+                    <p>متابعة تطور تحول كيميائي بطيء عبر تعيين كمية المادة في لحظات زمنية مختلفة، باستعمال تفاعل معايرة (تفاعل سريع وتام).</p>
+                </div>
+                <div class="ex-part">
+                    <div class="part-title bg-chem">الأدوات والمواد</div>
+                    <ul class="tools-list">
+                        <li>سحاحة مدرجة وحامل</li><li>بيشر</li><li>مخلاط مغناطيسي</li><li>ماصة عيارية وإجاصة مص</li><li>ماء بارد وجليد (للسقي)</li><li>كاشف ملون</li>
+                    </ul>
+                </div>
+                <div class="ex-part">
+                    <div class="part-title bg-chem">خطوات العمل</div>
+                    <ol class="protocol-steps">
+                        <li>نملأ السحاحة بمحلول المعايرة ونضبط الصفر.</li>
+                        <li>عند اللحظة \( t \)، نأخذ عينة حجمها \( V_0 \) من المزيج التفاعلي بواسطة الماصة العيارية.</li>
+                        <li>نفرغ العينة في بيشر ونضيف لها فوراً <strong>الماء البارد والجليد</strong> (عملية السقي).</li>
+                        <li>نضيف قطرات من الكاشف الملون ونضع البيشر فوق المخلاط المغناطيسي.</li>
+                        <li>نبدأ بالتقطير من السحاحة مع التحريك حتى <strong>تغير لون المزيج</strong> (نقطة التكافؤ).</li>
+                        <li>نسجل حجم التكافؤ \( V_{eq} \).</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="experiment-card border-chem">
+                <div class="ex-header">
+                    <span class="ex-icon">🔌</span>
+                    <span class="ex-title">البروتوكول 02: المتابعة الزمنية عن طريق قياس الناقلية</span>
+                </div>
+                <div class="ex-part">
+                    <div class="part-title bg-chem">متى تستعمل هذه الطريقة؟</div>
+                    <p>تستعمل إذا كان التفاعل <strong>يستهلك أو يُنتج شوارد</strong> (أيونات)، مما يؤدي إلى تغير الناقلية الكهربائية للمزيج مع مرور الزمن.</p>
+                </div>
+                <div class="ex-part">
+                    <div class="part-title bg-chem">الأدوات والمواد</div>
+                    <ul class="tools-list">
+                        <li>جهاز قياس الناقلية (Conductimètre)</li><li>خلية قياس الناقلية</li><li>بيشر</li><li>مخلاط مغناطيسي</li><li>محلول عياري للمعايرة</li><li>ميقاتية (كرونومتر)</li>
+                    </ul>
+                </div>
+                <div class="ex-part">
+                    <div class="part-title bg-chem">خطوات العمل</div>
+                    <ol class="protocol-steps">
+                        <li>نقوم بمعايرة (ضبط) جهاز قياس الناقلية باستعمال محلول عياري معلوم الناقلية.</li>
+                        <li>نمزج المتفاعلات في بيشر موضوع فوق مخلاط مغناطيسي، ونشغل الميقاتية في اللحظة \( t=0 \).</li>
+                        <li>نغمر <strong>خلية القياس</strong> في المزيج التفاعلي (مع التأكد من غمر الصفيحتين كلياً وابتعادهما عن المغناطيس الدوار).</li>
+                        <li>نسجل قيمة الناقلية \( G \) (أو الناقلية النوعية \( \sigma \)) التي يشير إليها الجهاز في لحظات زمنية منتظمة.</li>
+                        <li>ندون النتائج في جدول لرسم البيان الممثل لتغيرات الناقلية بدلالة الزمن.</li>
+                    </ol>
+                </div>
+                <div class="note-box">
+                    💡 <strong>تنبيهات البكالوريا:</strong> يجب الحفاظ على <strong>ثبات درجة حرارة</strong> المزيج التفاعلي (لأن الناقلية تتأثر بالحرارة)، ويجب <strong>عدم تغيير وضعية خلية القياس</strong> أثناء التسجيل للحفاظ على ثبات ثابت الخلية \( k \).
+                </div>
+            </div>
+
+            <div class="experiment-card border-chem">
+                <div class="ex-header">
+                    <span class="ex-icon">⏱️</span>
+                    <span class="ex-title">البروتوكول 03: المتابعة الزمنية عن طريق قياس ضغط غاز</span>
+                </div>
+                <div class="ex-part">
+                    <div class="part-title bg-chem">متى تستعمل هذه الطريقة؟</div>
+                    <p>تستعمل إذا كان التفاعل <strong>يُنتج غازاً</strong> (مثل \( H_2, CO_2 \)) في حيز (وعاء) <strong>حجمه ثابت</strong> ودرجة حرارته ثابتة.</p>
+                </div>
+                <div class="ex-part">
+                    <div class="part-title bg-chem">الأدوات والمواد</div>
+                    <ul class="tools-list">
+                        <li>حوجلة زجاجية وسدادة محكمة</li><li>مقياس الضغط (بارومتر / مانومتر)</li><li>ميقاتية</li><li>حقنة طبية (لإدخال المتفاعل)</li>
+                    </ul>
+                </div>
+                <div class="ex-part">
+                    <div class="part-title bg-chem">خطوات العمل</div>
+                    <ol class="protocol-steps">
+                        <li>نضع المتفاعل الأول في الحوجلة الزجاجية، ونغلقها <strong>بسدادة محكمة الإغلاق</strong> موصولة بجهاز قياس الضغط.</li>
+                        <li>نقيس الضغط الابتدائي داخل الحوجلة \( P_0 \).</li>
+                        <li>ندخل المتفاعل الثاني (السائل) بواسطة <strong>الحقنة</strong> عبر السدادة ونشغل الميقاتية في اللحظة \( t=0 \).</li>
+                        <li>نسجل الضغط الكلي \( P \) للغاز داخل الحوجلة في لحظات زمنية مختلفة.</li>
+                        <li>نحسب ضغط الغاز المنطلق \( P_{gas} = P - P_0 \) ونطبق قانون الغاز المثالي \( P_{gas}V = nRT \) لحساب التقدم \( x \).</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="experiment-card border-chem">
+                <div class="ex-header">
+                    <span class="ex-icon">📉</span>
+                    <span class="ex-title">البروتوكول 04: المتابعة الزمنية عن طريق قياس حجم غاز</span>
+                </div>
+                <div class="ex-part">
+                    <div class="part-title bg-chem">متى تستعمل هذه الطريقة؟</div>
+                    <p>تستعمل إذا كان التفاعل <strong>يُنتج غازاً</strong>، ويتم تجميع الغاز المنطلق تحت <strong>ضغط ثابت</strong> (الضغط الجوي).</p>
+                </div>
+                <div class="ex-part">
+                    <div class="part-title bg-chem">الأدوات والمواد</div>
+                    <ul class="tools-list">
+                        <li>حوجلة تفاعل وسدادة</li><li>أنبوب انطلاق</li><li>حوض مائي</li><li>مخبار مدرج منكس (مقلوب)</li><li>ميقاتية</li>
+                    </ul>
+                </div>
+                <div class="ex-part">
+                    <div class="part-title bg-chem">خطوات العمل</div>
+                    <ol class="protocol-steps">
+                        <li>نملأ المخبار المدرج بالماء وننكسه (نقلبه) في الحوض المائي المملوء بالماء.</li>
+                        <li>نوصل حوجلة التفاعل بأنبوب انطلاق ونضع نهايته الأخرى داخل المخبار المدرج المنكس.</li>
+                        <li>نمزج المتفاعلات في الحوجلة ونغلق السدادة فوراً ونشغل الميقاتية.</li>
+                        <li>ينطلق الغاز عبر الأنبوب و<strong>يُزيح الماء</strong> نحو الأسفل داخل المخبار.</li>
+                        <li>نقرأ حجم الغاز المنطلق \( V_{gas} \) مباشرة على تدريجات المخبار في لحظات زمنية منتظمة.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="experiment-card border-chem">
+                <div class="ex-header">
+                    <span class="ex-icon">💧</span>
+                    <span class="ex-title">البروتوكول 05: تمديد (تخفيف) محلول مائي تجاري</span>
+                </div>
+                <div class="ex-part">
+                    <div class="part-title bg-chem">خطوات العمل (البروتوكول المنهجي)</div>
+                    <ol class="protocol-steps">
+                        <li>نحسب الحجم \( V_1 \) الواجب سحبه من المحلول الأم باستعمال قانون التمديد: \( C_1 \times V_1 = C_2 \times V_2 \).</li>
+                        <li>نفرغ كمية من المحلول الأم في بيشر نظيف وجاف (تجنباً لتلويث القارورة الأصلية).</li>
+                        <li>بواسطة <strong>الماصة العيارية</strong> الموصولة بـ <strong>إجاصة المص</strong>، نسحب الحجم \( V_1 \).</li>
+                        <li>نفرغ الحجم \( V_1 \) في <strong>حوجلة عيارية</strong> سعتها \( V_2 \).</li>
+                        <li>نضيف الماء المقطر مع الرج حتى نصل إلى <strong>خط العيار</strong>. نسد الحوجلة ونرج للحصول على محلول متجانس.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="experiment-card border-chem">
+                <div class="ex-header">
+                    <span class="ex-icon">⚖️</span>
+                    <span class="ex-title">البروتوكول 06: تحضير محلول مائي انطلاقاً من مادة صلبة</span>
+                </div>
+                <div class="ex-part">
+                    <div class="part-title bg-chem">خطوات العمل (البروتوكول المنهجي)</div>
+                    <ol class="protocol-steps">
+                        <li>نحسب الكتلة الواجب وزنها: \( m = C \times V \times M \).</li>
+                        <li>بواسطة ميزان إلكتروني وزجاجة ساعة، <strong>نَزِن بدقة</strong> الكتلة \( m \).</li>
+                        <li>نفرغ المحتوى داخل <strong>حوجلة عيارية</strong> سعتها \( V \) بواسطة قمع، مع شطف زجاجة الساعة والقمع بالماء المقطر.</li>
+                        <li>نملأ نصف الحوجلة بالماء المقطر، نسدها و<strong>نرج جيداً</strong> حتى تنحل المادة.</li>
+                        <li>نكمل بالماء المقطر حتى <strong>خط العيار</strong> ونسد ونرج.</li>
+                    </ol>
+                </div>
+            </div>
+
+        </div>
+
+        <div id="electricity" class="content-section">
+            
+            <div class="experiment-card border-elec">
+                <div class="ex-header">
+                    <span class="ex-icon">⚡</span>
+                    <span class="ex-title">بروتوكول: دراسة شحن وتفريغ مكثفة ومعاينة المنحنيات</span>
+                </div>
+                <div class="ex-part">
+                    <div class="part-title bg-elec">طريقة ربط راسم الاهتزاز المهبطي EXAO</div>
+                    <p style="font-size: 18px; font-weight: bold; margin-bottom: 10px; color: var(--primary);">لمعاينة التوترين \( u_C \) و \( u_R \) معاً:</p>
+                    <ol class="protocol-steps">
+                        <li>نربط <strong>الأرضي (Masse)</strong> بين المكثفة والمقاومة الأومية.</li>
+                        <li>نربط <strong>المدخل \( Y_1 \)</strong> في الطرف الآخر للمكثفة (لمعاينة \( u_C \)).</li>
+                        <li>نربط <strong>المدخل \( Y_2 \)</strong> في الطرف الآخر للمقاومة الأومية (لمعاينة \( u_R \)).</li>
+                    </ol>
+                </div>
+                <div class="note-box">
+                    💡 <strong>فخ البكالوريا:</strong> راسم الاهتزاز يقرأ دائماً التوتر من <strong>الأرضي</strong> نحو <strong>المدخل Y</strong>. إذا كان سهم التوتر عكس هذه الجهة، سيظهر المنحنى في الشاشة <strong>مقلوباً</strong>، ولتصحيحه نضغط على الزر <strong>INV</strong> الخاص بتلك القناة.
+                </div>
+            </div>
+
+            <div class="experiment-card border-elec">
+                <div class="ex-header">
+                    <span class="ex-icon">🧲</span>
+                    <span class="ex-title">بروتوكول: الظواهر الكهربائية في الوشيعة (RL)</span>
+                </div>
+                <div class="ex-part">
+                    <div class="part-title bg-elec">دور الوشيعة والصمام الثنائي</div>
+                    <ul class="protocol-steps" style="list-style-type: square; margin-right: 30px;">
+                        <li><strong>دور الوشيعة:</strong> تعارض التغير المتمثل في زيادة أو نقصان شدة التيار في الدارة، فتؤخر ظهوره عند الغلق وتؤخر انعدامه عند الفتح بإنتاج قوة محركة تحريضية.</li>
+                        <li><strong>دور الصمام الثنائي (Diode):</strong> يُربط على التفرع مع الوشيعة عند قطع التيار لتجنب حدوث <strong>شرارة كهربائية</strong> تؤدي لتلف القاطعة، حيث يسمح للتيار التحريضي بالمرور في حلقة مغلقة لتفريغ طاقة الوشيعة.</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <div id="mechanics" class="content-section">
+            
+            <div class="experiment-card border-mech">
+                <div class="ex-header">
+                    <span class="ex-icon">🍏</span>
+                    <span class="ex-title">بروتوكول: دراسة السقوط الشاقولي في مائع لزج</span>
+                </div>
+                <div class="ex-part">
+                    <div class="part-title bg-mech">خطوات التصوير المتعاقب والمعالجة بـ Avimeca</div>
+                    <ol class="protocol-steps">
+                        <li>نسقط كرية في أنبوب زجاجي مملوء بسائل لزج (زيت)، ونصور حركتها بكاميرا رقمية ثابتة.</li>
+                        <li>نفتح الفيديو ببرمجية <strong>Avimeca</strong> ونضبط <strong>سلم المسافات</strong> (بمعايرة مسطرة في الفيديو).</li>
+                        <li>نختار معلماً للفضاء (محور \( Oz \) موجه نحو الأسفل).</li>
+                        <li>نقوم بـ <strong>تأشير المواضع</strong> مركز الكرية صورة بصورة (حيث \(\Delta t\) ثابت).</li>
+                        <li>ننقل البيانات (الزمن \( t \) والفاصلة \( z \)) إلى برمجية <strong>Regressi</strong> لتمثيل بيان السرعة \( v = f(t) \) واستخراج السرعة الحدية \( v_l \) وزمن التميز \( \tau \).</li>
+                    </ol>
+                </div>
+            </div>
+
+        </div>
+
+        <footer>
+            منصة نوفل التعليمية - "نفهم التجربة لنتفوق في النظري" | دليلك لتحقيق العلامة الكاملة في البكالوريا 🎓
+        </footer>
+    </div>
+
+    <script>
+        function switchTab(tabId, btnElement, activeClass) {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active-chem');
+                btn.classList.remove('active-elec');
+                btn.classList.remove('active-mech');
+            });
+
+            document.getElementById(tabId).classList.add('active');
+            btnElement.classList.add(activeClass);
+        }
+    </script>
+</body>
+</html>
